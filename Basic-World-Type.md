@@ -19,7 +19,9 @@ GeneratorSettings settings = GeneratorSettings.builder()
     .build();
 ```
 
-## Part 2: Surface Provider Factory
+## Part 2: Depthmap Factory
+
+## Part 3: Surface Provider Factory
 
 The WorldComet chunk generator requires a factory which takes the world seed and returns the surface provider.
 
@@ -33,32 +35,27 @@ For the purpose of this first tutorial being simpler, we will be using a `Single
 LongFunction<SurfaceProvider> surfaceProviderFactory = SingleSurfaceProvider.factoryOf(Surface.DEFAULT);
 ```
 
-## Part 3: World Decorator
+## Part 4: World Populator
 
-The World Decorator is the WorldComet object which defines how the chunk generator should decorate the world. Decorations include (but are not limited to) ores, trees, lakes, structures, and custom caves (vanilla, however, does its caves at a different stage of generation).
+The World Populator is the WorldComet object which defines how the chunk generator should populate/decorate the world. Populating the world includes (but is not limited to) adding ores, trees, lakes, structures, and custom caves (vanilla, however, does its caves at a different stage of generation).
 
-The World Decorator is created via a builder. The method `addDecorator` is called each time you wish to add a WorldComet decorator. Vanilla's features can be turned into WorldComet decorators though the various factory methods in `FeatureDecorator`. Additionally, the feature decorator of a stronghold is already provided by WorldComet under `FeatureDecorator.STRONGHOLD`.
+The World Populator is created via a builder, and the method `addPopulator` is called on the builder each time you wish to add a populator. Vanilla's features can be turned into WorldComet populators though the various factory methods in `FeaturePopulator`. Additionally, the feature populator of a stronghold is already provided by WorldComet under `FeaturePopulator.STRONGHOLD`.
 
-Decorators will run in the order you add them to the world decorator.
+Populators will run in the order you add them to the world populator.
 
-**Note: World Comet decorators should not be confused with the "Decorators" of vanilla minecraft!**
+If you add a vanilla structure as a `FeaturePopulator`, you also need to enable that structure via the `enableStructure` method in the world populator builder.
 
-When adding vanilla features to WorldComet chunk generators, you will encounter what vanilla calls "decorators".
-These vanilla decorators control the placement of vanilla minecraft's features in the world, and are an entirely separate thing from world comet's decorators. Do not confuse the two!
-
-If you add a vanilla structure as a `FeatureDecorator`, you also need to enable that structure via the `enableStructure` method in the world decorator builder.
-
-For our example chunk generator, we will use a world decorator with strongholds and vanilla oak trees.
+For our example chunk generator, we will use a world populator with strongholds and vanilla oak trees.
 
 ```java
-WorldDecorator worldDecorator = WorldDecorator.builder()
-    .addDecorator(FeatureDecorator.STRONGHOLD)
+WorldPopulator worldPopulator = WorldDecorator.builder()
+    .addPopulator(FeaturePopulator.STRONGHOLD) // add stronghold
     .enableStructure(StructureFeature.STRONGHOLD, StructureGenSettings.vanillaSettings())
-    .addDecorator(FeatureDecorator.of(
-        Feature.NORMAL_TREE.configure(DefaultBiomeFeatures.OAK_TREE_CONFIG),
-        Decorator.COUNT_EXTRA_HEIGHTMAP.configure(new CountExtraChanceDecoratorConfig(2, 0.1f, 1)) // one of vanilla's "decorators."
+    .addPopulator(FeatureDecorator.of(
+        Feature.NORMAL_TREE.configure(DefaultBiomeFeatures.OAK_TREE_CONFIG), // vanilla oak tree
+        Decorator.COUNT_EXTRA_HEIGHTMAP.configure(new CountExtraChanceDecoratorConfig(2, 0.1f, 1)) // 2 vanilla oak trees per chunk, with a 10% chance for an extra one
     )
     .build();
 ```
 
-## Part 4: Putting it All Together
+## Part 5: Putting it All Together
