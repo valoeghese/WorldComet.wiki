@@ -70,7 +70,7 @@ For our example chunk generator, we will use a world populator with strongholds 
 WorldPopulator worldPopulator = WorldDecorator.builder()
     .addPopulator(FeaturePopulator.STRONGHOLD) // add stronghold
     .enableStructure(StructureFeature.STRONGHOLD, StructureGenSettings.vanillaSettings())
-    .addPopulator(FeatureDecorator.of(
+    .addPopulator(FeaturePopulator.of(
         Feature.NORMAL_TREE.configure(DefaultBiomeFeatures.OAK_TREE_CONFIG), // vanilla oak tree
         Decorator.COUNT_EXTRA_HEIGHTMAP.configure(new CountExtraChanceDecoratorConfig(2, 0.1f, 1)) // 2 vanilla oak trees per chunk, with a 10% chance for an extra one
     )
