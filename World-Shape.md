@@ -10,6 +10,6 @@ Gradient Noise is the base of most world generation, as it provides a pseudorand
 
 The output of the noise algorithm can be altered by scaling the inputs (frequency/stretch) and directly scaling the output (amplitude). Additionally, you can layer multiple noise algorithms on top of each other to add more detail (octaves)!
 
-## Noise with WorldComet
+# Noise with WorldComet
 
 The noise built in to WorldComet is Open Simplex Noise by K.JPG, however you can use alternative noise implementations specific to your project with world comet just as easily as using the built in Open Simplex Noise!
