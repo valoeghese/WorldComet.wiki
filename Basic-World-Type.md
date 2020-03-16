@@ -21,4 +21,4 @@ GeneratorSettings settings = GeneratorSettings.builder()
 
 ## Part 2: Surface Provider
 
-## Part 3: World Decorator
+Surfaces in WorldComet function like a Biome does in the vanilla game, however a surface does not neccesarily affect the height and scale of the world, and can correspond to multiple different biomes, and multiple surfaces can be represented by the same biome. In essence, a Surface in WorldComet gives you similar functionality to a Biome, however you can use either vanilla or modded biomes to represent your surface, allowing for mods which are compatible with vanilla clients.
