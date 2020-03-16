@@ -5,3 +5,7 @@ The tutorial series starts with a basic chunk generator and world type, then goe
 Prerequisites:
 * An understanding of the java programming language
 * A Fabric modding workspace with WorldComet added as a library
+
+## Adding WorldComet as a library
+
+Coming Soon
