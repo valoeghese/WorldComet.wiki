@@ -11,4 +11,16 @@ Prerequisites:
 
 ## Adding WorldComet as a library
 
-Coming Soon
+Firstly, make sure you have a fabric mod development environment set up for the current targeted minecraft version (`20w11a`)
+
+WorldComet is available on the fabric maven (Modmuss50's maven), so as long as your fabric workspace setup works, you only need to add two lines to include it in your mod.
+The first line adds it to your workspace, and the second line includes it as a jar inside your mod.
+
+Put this in the `dependencies` section of your `build.gradle`:
+
+```groovy
+modImplementation "tk.valoeghese:WorldComet:1.0.0"
+include "tk.valoeghese:WorldComet:1.0.0"
+```
+
+To update to a newer version, just change `1.0.0` to whatever the latest version of WorldComet is!
