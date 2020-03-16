@@ -1,4 +1,6 @@
-# Tutorials and documentation for WorldComet, a custom world generation API for Minecraft.
+# WorldComet wiki
+
+**Tutorials and documentation for WorldComet, a custom world generation API for Minecraft.**
 
 **WorldComet runs on the fabric mod loader.**
 
