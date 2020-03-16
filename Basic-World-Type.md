@@ -104,4 +104,4 @@ Thus our code for creating a world type looks like this:
 WorldType<?> worldType = WorldComet.createWorldType("example_generator", chunkGeneratorType, ImmutableSet.of(Biomes.PLAINS, Biomes.OCEAN));
 ```
 
-**Congratulations! You should now have successfully created a working WorldComet world type!**
+**Congratulations! You should now have successfully created a fully-functional WorldComet world type!**
