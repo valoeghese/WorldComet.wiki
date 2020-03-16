@@ -6,6 +6,8 @@ Prerequisites:
 * An understanding of the java programming language
 * A Fabric modding workspace with WorldComet added as a library
 
+**[https://github.com/valoeghese/WorldComet/wiki/Basic-World-Type](next tutorial)**
+
 ## Adding WorldComet as a library
 
 Coming Soon
