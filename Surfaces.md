@@ -1,3 +1,3 @@
 Surfaces in WorldComet function like a Biome does in the vanilla game.
 
-However, unless your world generator specifically defines it so, a surface does not affect the height and scale of the world. Additionally, a single surface can correspond to multiple different biomes and multiple surfaces can be represented by the same biome. This allows for mods to choose to whether to make modded-only world gen or world gen which is compatible with vanilla clients.
+However, unless your world generator specifically defines it so, a surface does not affect the height and scale of the world. Additionally, a single surface can correspond to multiple different biomes and multiple surfaces can be represented by the same biome. This allows for mods to choose to whether to make modded-only world gen or world gen which can run server side, while being compatible with vanilla clients.
