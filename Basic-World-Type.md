@@ -1,3 +1,5 @@
+All example code should run at mod initialisation.
+
 A WorldType in WorldComet is made up of three parts:
 - the generator name _(the name by which minecraft will know our world type)_
 - the chunk generator _(this is where the world generation takes place)_
@@ -88,3 +90,18 @@ You should also register your chunk generator type to vanilla (though you may ch
 ```java
 Registry.register(Registry.CHUNK_GENERATOR_TYPE, "mymod:chunk_generator", chunkGeneratorType);
 ```
+
+# Creating a WorldComet world type
+
+Now that we have created our chunk generator, we can use that to create the world type.
+
+World Types are **not** namespaced, so you need to make sure you give it a unique name. We will call our world type `example_generator` as an example.
+
+For the set of biomes used in calculations, we will provide a set of all the possible biomes the surfaces in our chunk generator can give us. In this case, it is `Biomes.PLAINS` and `Biomes.OCEAN`, since those are the biomes that `Surface.DEFAULT` can be represented by.
+
+Thus our code for creating a world type looks like this:
+```java
+WorldType<?> worldType = WorldComet.createWorldType("example_generator", chunkGeneratorType, ImmutableSet.of(Biomes.PLAINS, Biomes.OCEAN));
+```
+
+**Congratulations! You should now have successfully created a working WorldComet world type!**
