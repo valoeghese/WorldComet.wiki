@@ -1,6 +1,6 @@
 The `Depthmap` object shown the previous tutorial controls the shape of the world. In this tutorial, we will show how to use this object to create a unique shape for your world!
 
-# Introduction to Noise
+## Introduction to Noise
 
 **If you already understand noise, you can skip this section**
 
