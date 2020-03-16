@@ -23,7 +23,7 @@ GeneratorSettings settings = GeneratorSettings.builder()
 
 A Depthmap Factory is the `LongFunction<Depthmap> argument. It takes the world seed and returns a depthmap. This is used for controlling the shape of the world.
 
-For now we will use a base height equal to our sea level (80) and a basic two octave heightmap with spread of 50 and amplitude (height variation up and down) of 40.
+For now we will use a base height equal to our sea level (80) and a basic two octave heightmap with spread of 60 and amplitude (height variation up and down) of 40.
 
 ```java
 LongFunction<Depthmap> depthmapFactory = seed -> Depthmap.builder()
@@ -31,7 +31,7 @@ LongFunction<Depthmap> depthmapFactory = seed -> Depthmap.builder()
     .addHeightmap(new OctaveOpenSimplexNoise(
             new Random(seed), // random generator from seed
             2, // 2 octaves of noise
-            50.0, // spread of 50
+            60.0, // spread of 60
             20.0 // amplitude of 20
         )::sample // reference to the 2d sample method matches the signature of HeightmapFunction
     )
