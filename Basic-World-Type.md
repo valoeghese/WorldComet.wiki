@@ -21,6 +21,23 @@ GeneratorSettings settings = GeneratorSettings.builder()
 
 ## Part 2: Depthmap Factory
 
+A Depthmap Factory is the `LongFunction<Depthmap> argument. It takes the world seed and returns a depthmap. This is used for controlling the shape of the world.
+
+For now we will use a base height equal to our sea level (80) and a basic two octave heightmap with spread of 50 and amplitude (height variation up and down) of 40.
+
+```java
+LongFunction<Depthmap> depthmapFactory = seed -> Depthmap.builder()
+    .baseHeight(80)
+    .addHeightmap(new OctaveOpenSimplexNoise(
+            new Random(seed), // random generator from seed
+            2, // 2 octaves of noise
+            50.0, // spread of 50
+            20.0 // amplitude of 20
+        )::sample // reference to the 2d sample method matches the signature of HeightmapFunction
+    )
+    .build();
+```
+
 ## Part 3: Surface Provider Factory
 
 The WorldComet chunk generator requires a factory which takes the world seed and returns the surface provider.
@@ -59,3 +76,15 @@ WorldPopulator worldPopulator = WorldDecorator.builder()
 ```
 
 ## Part 5: Putting it All Together
+
+Now that we have our **Generator Settings**, **Depthmap Factory**, **SurfaceProvider Factory**, and **WorldPopulator**, we can combine them together to create the world comet chunk generator!
+
+```java
+WorldCometChunkGeneratorType<?> chunkGeneratorType = WorldComet.createChunkGeneratorType(settings, depthmapFactory, surfaceProviderFactory, populator);
+```
+
+You should also register your chunk generator type to vanilla (though you may choose to skip this step in order to trick fabric into letting fabric clients without your mod connect to a server without your mod).
+
+```java
+Registry.register(Registry.CHUNK_GENERATOR_TYPE, "mymod:chunk_generator", chunkGeneratorType);
+```
