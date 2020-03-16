@@ -44,7 +44,7 @@ Decorators will run in the order you add them to the world decorator.
 **Note: World Comet decorators should not be confused with the "Decorators" of vanilla minecraft!**
 
 When adding vanilla features to WorldComet chunk generators, you will encounter what vanilla calls "decorators".
-These vanilla decorators control the placement of vanilla features in the world, and are separate from the world comet decorators. Do not confuse the two!
+These vanilla decorators control the placement of vanilla minecraft's features in the world, and are an entirely separate thing from world comet's decorators. Do not confuse the two!
 
 If you add a vanilla structure as a `FeatureDecorator`, you also need to enable that structure via the `enableStructure` method in the world decorator builder.
 
