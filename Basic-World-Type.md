@@ -11,7 +11,7 @@ Since the world generation takes place in the chunk generator, we will start wit
 
 The generator settings contains the basic world gen settings for the chunk generator, such as the sea level, and whether to use vanilla carving (such as vanilla caves).
 
-Like most world comet world generation objects, `GeneratorSettings` is created via a builder.
+Like many world comet world generation objects, `GeneratorSettings` is created via a builder.
 
 ```java
 GeneratorSettings settings = GeneratorSettings.builder()
@@ -19,6 +19,19 @@ GeneratorSettings settings = GeneratorSettings.builder()
     .build();
 ```
 
-## Part 2: Surface Provider
+## Part 2: Surface Provider Factory
 
-Surfaces in WorldComet function like a Biome does in the vanilla game, however a surface does not neccesarily affect the height and scale of the world, and can correspond to multiple different biomes, and multiple surfaces can be represented by the same biome. In essence, a Surface in WorldComet gives you similar functionality to a Biome, however you can use either vanilla or modded biomes to represent your surface, allowing for mods which are compatible with vanilla clients.
+The WorldComet chunk generator requires a factory which takes the world seed and returns the surface provider.
+
+Surfaces in WorldComet function like a Biome does in vanilla Minecraft, however the independence of Surfaces from Biomes means that modders can choose to create a mod which can be run server side with vanilla, if they so wish.
+
+The Surface Provider is an object which provides the surface for a specific position and the world gen height. Custom surface providers can be created by making a class which implements `SurfaceProvider`, however, there are two default surface providers: `FractalSurfaceProvider`, which allows you to place surfaces similar to how vanilla places biomes in the overworld. And `SingleSurfaceProvider`, which creates a surface provider of a single surface.
+
+For the purpose of this first tutorial being simpler, we will be using a `SingleSurfaceProvider` with the default surface:
+
+```java
+LongFunction<SurfaceProvider> surfaceProviderFactory = SingleSurfaceProvider.factoryOf(Surface.DEFAULT);
+```
+
+## Part 3: World Decorator
+
