@@ -29,6 +29,6 @@ new OctaveOpenSimplexNoise(
     new Random(), // the random instance to provide the seeds for the noise generators in this octave generator
     3, // the number of octaves, i.e. how many noise generators will contribute to the overall result. Each subsequent octave is scaled down half and has half the amplitude of the previous noise generator.
     360.0, // the spread (i.e. inverse frequency) of the noise generator. This can be thought of as the distance between the 'seed points' of the main noise sampler of this octave noise generator
-    60.0
+    60.0 // the amplitude of the noise. The resulting noise will be normalised between `[-amplitude, amplitude]`
 )
 ```
