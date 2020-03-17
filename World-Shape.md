@@ -12,7 +12,7 @@ The output of the noise algorithm can be altered by scaling the inputs (frequenc
 
 ![](https://raw.githubusercontent.com/valoeghese/WorldComet/master/wikiImages/noise2.png)
 
-Additionally, you can layer multiple noise algorithms (octaves) on top of each other to add more detail!
+Additionally, you can layer multiple noise algorithms (octaves) on top of each other to add more detail
 
 ![](https://raw.githubusercontent.com/valoeghese/WorldComet/master/wikiImages/noise3.png)
 
