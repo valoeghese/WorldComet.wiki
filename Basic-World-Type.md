@@ -95,13 +95,23 @@ Registry.register(Registry.CHUNK_GENERATOR_TYPE, "mymod:chunk_generator", chunkG
 
 Now that we have created our chunk generator, we can use that to create the world type.
 
-World Types are **not** namespaced, so you need to make sure you give it a unique name. We will call our world type `example_generator` as an example.
+World Types are **not** namespaced, so you need to make sure you give it a unique name. We will call our world type `example_world_type` as an example.
 
 For the set of biomes used in calculations, we will provide a set of all the possible biomes the surfaces in our chunk generator can give us. In this case, it is `Biomes.PLAINS` and `Biomes.OCEAN`, since those are the biomes that `Surface.DEFAULT` can be represented by.
 
 Thus our code for creating a world type looks like this:
 ```java
-WorldType<?> worldType = WorldComet.createWorldType("example_generator", chunkGeneratorType, ImmutableSet.of(Biomes.PLAINS, Biomes.OCEAN));
+WorldType<?> worldType = WorldComet.createWorldType("example_world_type", chunkGeneratorType, ImmutableSet.of(Biomes.PLAINS, Biomes.OCEAN));
 ```
 
 **Congratulations! You should now have successfully created a fully-functional WorldComet world type!**
+
+## Final Note: Translation Keys
+
+You may notice that your world type in the options screen is the name, prefixed with `generator.`. This is the language key, and the default value can be set in your `en_us.json`, with subsequent overrides in the specific language jsons (such as `de_de.json` for German.
+
+```json
+{
+  "generator.example_world_type": "Example World Type"
+}
+```
