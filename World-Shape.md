@@ -37,4 +37,4 @@ new OctaveOpenSimplexNoise(
 
 The `Depthmap` object shapes the world by returning the height for any given position.
 
-Noise, as mentioned above, is typically used as the method of calculating the height.
+Noise, as mentioned above, is typically used as the method of calculating the height. The functional interface `HeightmapFunction` is used to take the 2D `x, z` coordinates and return the height. It also matches the signature of the 2D `sample` method on `OctaveOpenSimplexNoise`, and so a method reference to the sample method on your created OctaveOpenSimplexNoise can be used as a HeightmapFunction (though you can make custom HeightmapFunctions if this does not suit your needs).
