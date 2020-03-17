@@ -106,6 +106,8 @@ WorldType<?> worldType = WorldComet.createWorldType("example_world_type", chunkG
 
 **Congratulations! You should now have successfully created a fully-functional WorldComet world type!**
 
+[Next Tutorial ->](https://github.com/valoeghese/WorldComet/wiki/World-Shape)
+
 ## Final Note: Translation Keys
 
 You may notice that your world type in the options screen is the name, prefixed with `generator.`. This is the language key, and the default value can be set in your `en_us.json`, with subsequent overrides in the specific language jsons (such as `de_de.json` for German.
