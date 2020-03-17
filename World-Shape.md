@@ -8,7 +8,13 @@ Gradient Noise is the base of most world generation, as it provides a pseudorand
 
 ![](https://raw.githubusercontent.com/valoeghese/WorldComet/master/wikiImages/noise1.png)
 
-The output of the noise algorithm can be altered by scaling the inputs (frequency/stretch) and directly scaling the output (amplitude). Additionally, you can layer multiple noise algorithms on top of each other to add more detail (octaves)!
+The output of the noise algorithm can be altered by scaling the inputs (frequency/stretch) and directly scaling the output (amplitude).
+
+![](https://raw.githubusercontent.com/valoeghese/WorldComet/master/wikiImages/noise2.png)
+
+Additionally, you can layer multiple noise algorithms (octaves) on top of each other to add more detail!
+
+![](https://raw.githubusercontent.com/valoeghese/WorldComet/master/wikiImages/noise3.png)
 
 # Creating custom Terrain Shape in WorldComet
 ## Noise with WorldComet
