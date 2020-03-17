@@ -106,7 +106,7 @@ WorldType<?> worldType = WorldComet.createWorldType("example_world_type", chunkG
 
 **Congratulations! You should now have successfully created a fully-functional WorldComet world type!**
 
-[Next Tutorial ->](https://github.com/valoeghese/WorldComet/wiki/World-Shape)
+[**Next Tutorial ->**](https://github.com/valoeghese/WorldComet/wiki/World-Shape)
 
 ## Final Note: Translation Keys
 
