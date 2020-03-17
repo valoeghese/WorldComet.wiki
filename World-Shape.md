@@ -19,7 +19,7 @@ Additionally, you can layer multiple noise algorithms (octaves) on top of each o
 # Creating custom Terrain Shape in WorldComet
 ## Noise with WorldComet
 
-The noise built in to WorldComet is Open Simplex Noise by K.JPG, however you can use alternative noise implementations specific to your project with world comet just as easily as using the built in Open Simplex Noise!
+The noise built in to WorldComet is Opensimplex Noise by K.JPG, however you can use alternative noise implementations specific to your project with world comet just as easily as using the built in Open Simplex Noise!
 
 The two available noise classes in WorldComet are `OpenSimplexNoise` and `OctaveOpenSimplexNoise`. We will use `OctaveOpenSimplexNoise` in this example.
 
