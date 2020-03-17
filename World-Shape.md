@@ -23,16 +23,19 @@ The noise built in to WorldComet is Open Simplex Noise by K.JPG, however you can
 
 The two available noise classes in WorldComet are `OpenSimplexNoise` and `OctaveOpenSimplexNoise`. We will use `OctaveOpenSimplexNoise` in this example.
 
-There are multiple constructors for OctaveOpenSimplexNoise. We will be using the one which takes 5 arguments in this example. These are the arguments of the said noise constructor:
+There are multiple constructors for OctaveOpenSimplexNoise. We will be using the one which takes 5 arguments in this example. These are the arguments of the said noise constructor, with example values:
+
 ```java
 new OctaveOpenSimplexNoise(
-    new Random(), // the random instance to provide the seeds for the noise generators in this octave generator
-    3, // the number of octaves, i.e. how many noise generators will contribute to the overall result. Each subsequent octave is scaled down half and has half the amplitude of the previous noise generator.
-    200.0, // the spread (i.e. inverse frequency) of the noise generator. This can be thought of as the distance between the 'seed points' of the main noise sampler of this octave noise generator
-    60.0, // the amplitude of the noise when it generates above 0. With 60.0, the noise can generate up to a maximum value of 60 height offset
-    20.0 // the amplitude of the noise when it generates below 0. With 20.0, the noise can generate up to a minimum value of -20 height offset
+    new Random(), // <rand>: the random instance to provide the seeds for the noise generators in this octave generator
+    3, // <octaves>: the number of octaves, i.e. how many noise generators will contribute to the overall result. Each subsequent octave is scaled down half and has half the amplitude of the previous noise generator.
+    200.0, // <spread>: the spread (i.e. inverse frequency) of the noise generator. This can be thought of as the distance between the 'seed points' of the main noise sampler of this octave noise generator
+    60.0, // <amplitudeHigh>: the amplitude of the noise when it generates above 0. With 60.0, the noise can generate up to a maximum value of 60 height offset
+    20.0 // <amplitudeLow>: the amplitude of the noise when it generates below 0. With 20.0, the noise can generate up to a minimum value of -20 height offset
 )
 ```
+
+Note that this constructor allows you to have a different height variation for generated noise values below 0 than above 0
 
 ## Heightmaps
 
