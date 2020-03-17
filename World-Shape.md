@@ -32,3 +32,9 @@ new OctaveOpenSimplexNoise(
     60.0 // the amplitude of the noise. The resulting noise will be normalised between `[-amplitude, amplitude]`
 )
 ```
+
+## Heightmaps
+
+The `Depthmap` object shapes the world by returning the height for any given position.
+
+Noise, as mentioned above, is typically used as the method of calculating the height.
