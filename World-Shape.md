@@ -39,7 +39,7 @@ Note that this constructor allows you to have a different height variation for g
 
 ## Base Height
 
-The `Depthmap` object shapes the world by returning the height for any given position.
+The `Depthmap` object shapes the world by returning the height in blocks for any given position.
 
 The chunk generator takes a `LongFunction<Depthmap>` factory object which takes the seed and returns a depthmap.
 The basic template for this is:
@@ -61,7 +61,7 @@ LongFunction<Depthmap> depthmapFactory = seed -> Depthmap.builder()
 
 ## Heightmaps
 
-Noise, as mentioned above, is typically used as the method of calculating the height offset. The functional interface `HeightmapFunction` is used to take the 2D `x, z` coordinates and return the height offset. It also matches the signature of the 2D `sample` method on `OctaveOpenSimplexNoise`, and so a method reference to the sample method on your created OctaveOpenSimplexNoise can be used as a HeightmapFunction (though you can make custom HeightmapFunctions if this does not suit your needs).
+Noise, as mentioned above, is typically used as the method of calculating the height offset. The functional interface `HeightmapFunction` is used to take the 2D `x, z` coordinates and return the height offset in blocks. It also matches the signature of the 2D `sample` method on `OctaveOpenSimplexNoise`, and so a method reference to the sample method on your created OctaveOpenSimplexNoise can be used as a HeightmapFunction (though you can make custom HeightmapFunctions if this does not suit your needs).
 
 The method used to add a `HeightmapFunction` to the `Depthmap` object is `addHeightmap`. Therefore, to integrate our noise generator as a heightmap in the Depthmap object, we can do this (using the world seed as the Random seed for the noise generator):
 
@@ -79,3 +79,11 @@ LongFunction<Depthmap> depthmapFactory = seed -> Depthmap.builder()
     )
     .build();
 ```
+
+## Depthmaps
+
+Depthmaps (the namesake for the `Depthmap` object, not to be confused therewith) are similar to heightmaps, but operate in a 3D space, and the values are linearly interpolated to reduce the number of noise calculations necessary.
+
+Since Depthmaps operate in a 3D space (taking x, y, z, and returning a height offset), they can be used to create floating islands, overhangs, arches, and other 3D structures! For example, if the overall calculated height from the heightmaps, depthmaps, and base height is 100 around y = 90, but 50 around y = 70, a blob of terrain will generate with an air gap below.
+
+Depthmaps are specified to the `Depthmap` object with the `DepthmapFunction`. It takes three ints: x, y, z and returns the height offset in blocks.
