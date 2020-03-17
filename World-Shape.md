@@ -20,3 +20,15 @@ Additionally, you can layer multiple noise algorithms (octaves) on top of each o
 ## Noise with WorldComet
 
 The noise built in to WorldComet is Open Simplex Noise by K.JPG, however you can use alternative noise implementations specific to your project with world comet just as easily as using the built in Open Simplex Noise!
+
+The two available noise classes in WorldComet are `OpenSimplexNoise` and `OctaveOpenSimplexNoise`. We will use `OctaveOpenSimplexNoise` in this example.
+
+There are multiple constructors for OctaveOpenSimplexNoise. We will be using the one which takes 4 arguments in this example. These are the arguments of the said noise constructor:
+```java
+new OctaveOpenSimplexNoise(
+    new Random(), // the random instance to provide the seeds for the noise generators in this octave generator
+    3, // the number of octaves, i.e. how many noise generators will contribute to the overall result. Each subsequent octave is scaled down half and has half the amplitude of the previous noise generator.
+    360.0, // the spread (i.e. inverse frequency) of the noise generator. This can be thought of as the distance between the 'seed points' of the main noise sampler of this octave noise generator
+    60.0
+)
+```
