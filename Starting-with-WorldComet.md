@@ -11,7 +11,7 @@ Prerequisites:
 
 ## Adding WorldComet as a library
 
-Firstly, make sure you have a fabric mod development environment set up for the current targeted minecraft version (`20w11a`)
+Firstly, make sure you have a fabric mod development environment set up for the current targeted minecraft version or higher (`20w11a`)
 
 WorldComet is available on the fabric maven (Modmuss50's maven), so as long as your fabric workspace setup works, you only need to add two lines to include it in your mod.
 The first line adds it to your workspace, and the second line includes it as a jar inside your mod.
