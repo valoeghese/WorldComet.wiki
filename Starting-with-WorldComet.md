@@ -19,8 +19,8 @@ The first line adds it to your workspace, and the second line includes it as a j
 Put this in the `dependencies` section of your `build.gradle`:
 
 ```groovy
-modImplementation "tk.valoeghese:WorldComet:1.0.3"
-include "tk.valoeghese:WorldComet:1.0.3"
+modImplementation "tk.valoeghese:WorldComet:1.0.4"
+include "tk.valoeghese:WorldComet:1.0.4"
 ```
 
-To update to a newer version, just change `1.0.3` to whatever the latest version of WorldComet is!
+To update to a newer version, just change `1.0.4` to whatever the latest version of WorldComet is!
